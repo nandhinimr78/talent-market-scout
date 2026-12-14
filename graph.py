@@ -1,6 +1,6 @@
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.types import interrupt
+from langgraph.types import interrupt, Command
 
 from state import AgentState
 from tools import search_jobs
@@ -12,7 +12,9 @@ def clarify_requirements(state: AgentState):
 
     if not role or not location:
         answers = interrupt({
-            "question": "Please provide job role and location."
+            "question": "Please provide job role and location.",
+            "missing_role": not bool(role),
+            "missing_location": not bool(location)
         })
 
         return {
